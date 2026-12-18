@@ -3,20 +3,15 @@
 import { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import {
-  MapPin,
-  Clock,
-  Phone,
-  Mail,
-  Send,
-  CheckCircle2,
-} from "lucide-react";
+import { Building2, CheckCircle2, GraduationCap, Phone, Send } from "lucide-react";
 import { useLanguage } from "@/shared/i18n/language-context";
 import { SectionHeading } from "@/shared/ui/SectionHeading";
 import { ThemedSelect } from "@/shared/ui/ThemedSelect";
 import { DatePicker } from "@/shared/ui/DatePicker";
 import { CLINIC_CONFIG } from "@/shared/config/clinic";
+import { fromIsoDate } from "@/shared/lib/calendar";
 import type { SpecialtyId } from "@/shared/i18n/types";
+import { buildBookingMessage, buildWhatsAppUrl, isValidPhone } from "./whatsappBooking";
 
 interface BookingSectionProps {
   selectedSpecialty: SpecialtyId;
@@ -33,12 +28,37 @@ export function BookingSection({
   const [phone, setPhone] = useState("");
   const [date, setDate] = useState("");
   const [notes, setNotes] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [phoneError, setPhoneError] = useState(false);
+  // Set once the WhatsApp message is built; doubles as the "submitted" state.
+  const [whatsappUrl, setWhatsappUrl] = useState<string | null>(null);
+  const dateLocale = isAr ? "ar-EG-u-nu-latn" : "en-GB";
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!name.trim() || !phone.trim()) return;
-    setSubmitted(true);
+    if (!isValidPhone(phone)) {
+      setPhoneError(true);
+      return;
+    }
+
+    const specialty =
+      t.services.items.find((item) => item.id === selectedSpecialty)?.title ?? "";
+    const chosenDate = fromIsoDate(date);
+    const message = buildBookingMessage(
+      {
+        name,
+        phone,
+        specialty,
+        date: chosenDate
+          ? new Intl.DateTimeFormat(dateLocale, { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(chosenDate)
+          : "",
+        notes,
+      },
+      t.booking.whatsapp
+    );
+    const url = buildWhatsAppUrl(CLINIC_CONFIG.whatsappNumber, message);
+    window.open(url, "_blank", "noopener,noreferrer");
+    setWhatsappUrl(url);
   };
 
   const handleReset = () => {
@@ -46,7 +66,8 @@ export function BookingSection({
     setPhone("");
     setDate("");
     setNotes("");
-    setSubmitted(false);
+    setPhoneError(false);
+    setWhatsappUrl(null);
   };
 
   return (
@@ -70,7 +91,7 @@ export function BookingSection({
             transition={{ duration: 0.5 }}
             className="lg:col-span-7 rounded-3xl border border-border-subtle bg-bg-elevated/70 p-6 sm:p-8"
           >
-            {submitted ? (
+            {whatsappUrl ? (
               <div className="flex flex-col items-center text-center py-10">
                 <div className="flex h-16 w-16 items-center justify-center rounded-full bg-accent-teal/15 text-accent-teal mb-5">
                   <CheckCircle2 className="h-9 w-9" />
@@ -81,6 +102,15 @@ export function BookingSection({
                 <p className="text-text-secondary max-w-md mb-7">
                   {t.booking.form.successDesc}
                 </p>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mb-3 inline-flex items-center gap-2 rounded-xl bg-accent-teal px-5 py-2.5 text-sm font-bold text-bg-primary transition-transform hover:scale-[1.02] active:scale-[0.98]"
+                >
+                  <Send className="h-4 w-4" />
+                  {t.booking.form.reopenBtn}
+                </a>
                 <button
                   type="button"
                   onClick={handleReset}
@@ -122,10 +152,20 @@ export function BookingSection({
                       type="tel"
                       required
                       value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
+                      onChange={(e) => {
+                        setPhone(e.target.value);
+                        setPhoneError(false);
+                      }}
+                      aria-invalid={phoneError}
+                      aria-describedby={phoneError ? "patient-phone-error" : undefined}
                       placeholder={t.booking.form.phonePlaceholder}
-                      className="w-full rounded-xl border border-border-subtle bg-bg-primary/80 px-4 py-3 text-sm text-text-primary placeholder:text-text-muted focus:border-accent-teal focus:outline-none"
+                      className="w-full rounded-xl border border-border-subtle aria-[invalid=true]:border-danger bg-bg-primary/80 px-4 py-3 text-sm text-text-primary placeholder:text-text-muted focus:border-accent-teal focus:outline-none"
                     />
+                    {phoneError && (
+                      <p id="patient-phone-error" role="alert" className="mt-2 text-xs text-danger">
+                        {t.booking.form.phoneError}
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -160,7 +200,7 @@ export function BookingSection({
                       id="patient-date"
                       value={date}
                       onChange={setDate}
-                      locale={isAr ? "ar-EG-u-nu-latn" : "en-GB"}
+                      locale={dateLocale}
                       placeholder={t.booking.form.datePlaceholder}
                     />
                   </div>
@@ -205,7 +245,7 @@ export function BookingSection({
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-border-accent/40">
               <Image
                 src="/images/dr-ahmed-mirror.png"
-                alt={isAr ? "د. أحمد بركات بابتسامة ترحيب" : "Dr. Ahmed Barakat welcoming smile"}
+                alt={isAr ? "أحمد بركات بابتسامة ترحيب" : "Ahmed Barakat with a welcoming smile"}
                 fill
                 sizes="(max-width: 1024px) 100vw, 38vw"
                 className="object-cover object-top"
@@ -217,37 +257,24 @@ export function BookingSection({
             </div>
 
             <h3 className="text-xl font-bold text-text-primary">
-              {t.booking.info.clinicTitle}
+              {t.booking.info.title}
             </h3>
 
             <div className="space-y-4">
-              <div className="flex items-start gap-3.5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-teal/12 text-accent-teal">
-                  <MapPin className="h-5 w-5" />
+              {[
+                { icon: GraduationCap, label: t.booking.info.studyLabel, value: t.booking.info.studyValue },
+                { icon: Building2, label: t.booking.info.clinicLabel, value: t.booking.info.clinicValue },
+              ].map(({ icon: Icon, label, value }) => (
+                <div key={label} className="flex items-start gap-3.5">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-teal/12 text-accent-teal">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <span className="block text-xs text-text-muted">{label}</span>
+                    <span className="text-sm font-medium text-text-primary">{value}</span>
+                  </div>
                 </div>
-                <div>
-                  <span className="block text-xs text-text-muted">
-                    {t.booking.info.addressLabel}
-                  </span>
-                  <span className="text-sm font-medium text-text-primary">
-                    {t.booking.info.addressValue}
-                  </span>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3.5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-teal/12 text-accent-teal">
-                  <Clock className="h-5 w-5" />
-                </div>
-                <div>
-                  <span className="block text-xs text-text-muted">
-                    {t.booking.info.hoursLabel}
-                  </span>
-                  <span className="text-sm font-medium text-text-primary">
-                    {t.booking.info.hoursValue}
-                  </span>
-                </div>
-              </div>
+              ))}
 
               <div className="flex items-start gap-3.5">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-teal/12 text-accent-teal">
@@ -263,23 +290,6 @@ export function BookingSection({
                     className="text-sm font-medium text-text-primary hover:text-accent-teal transition-colors"
                   >
                     {CLINIC_CONFIG.phone}
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3.5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-teal/12 text-accent-teal">
-                  <Mail className="h-5 w-5" />
-                </div>
-                <div>
-                  <span className="block text-xs text-text-muted">
-                    {t.booking.info.emailLabel}
-                  </span>
-                  <a
-                    href={`mailto:${CLINIC_CONFIG.email}`}
-                    className="text-sm font-medium text-text-primary hover:text-accent-teal transition-colors"
-                  >
-                    {CLINIC_CONFIG.email}
                   </a>
                 </div>
               </div>

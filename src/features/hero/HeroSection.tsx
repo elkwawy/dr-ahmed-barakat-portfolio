@@ -9,6 +9,7 @@ export function HeroSection() {
   const { t } = useLanguage();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPaused, setIsPaused] = useState(false);
+  const totalCases = t.services.items.reduce((sum, item) => sum + item.casesDone, 0);
 
   const togglePlayback = () => {
     const video = videoRef.current;
@@ -79,7 +80,7 @@ export function HeroSection() {
             <div className="grid grid-cols-3 gap-4 sm:gap-8 w-full max-w-lg pt-6 border-t border-border-subtle">
               <div>
                 <div className="text-2xl sm:text-3xl font-extrabold text-accent-teal">
-                  {t.hero.stats.cases}
+                  {totalCases}
                 </div>
                 <div className="text-xs sm:text-sm text-text-secondary mt-1">
                   {t.hero.stats.casesLabel}
@@ -87,18 +88,18 @@ export function HeroSection() {
               </div>
               <div>
                 <div className="text-2xl sm:text-3xl font-extrabold text-text-primary">
-                  {t.hero.stats.precision}
+                  {t.services.items.length}
                 </div>
                 <div className="text-xs sm:text-sm text-text-secondary mt-1">
-                  {t.hero.stats.precisionLabel}
+                  {t.hero.stats.fieldsLabel}
                 </div>
               </div>
               <div>
                 <div className="text-2xl sm:text-3xl font-extrabold text-accent-gold">
-                  {t.hero.stats.experience}
+                  {t.hero.stats.graduation}
                 </div>
                 <div className="text-xs sm:text-sm text-text-secondary mt-1">
-                  {t.hero.stats.experienceLabel}
+                  {t.hero.stats.graduationLabel}
                 </div>
               </div>
             </div>

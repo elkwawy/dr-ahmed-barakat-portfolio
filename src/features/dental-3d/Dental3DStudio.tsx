@@ -143,9 +143,9 @@ export function Dental3DStudio({ onBookSpecialty }: Dental3DStudioProps) {
 
               <div className="flex items-center justify-between pt-4 border-t border-border-subtle">
                 <div className="text-xs text-text-muted">
-                  {t.services.durationLabel}:{" "}
+                  {t.services.casesLabel}:{" "}
                   <span className="text-text-primary font-semibold">
-                    {activeItem.duration}
+                    {activeItem.casesDone}
                   </span>
                 </div>
                 <button

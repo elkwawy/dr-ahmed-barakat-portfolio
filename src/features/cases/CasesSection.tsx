@@ -1,122 +1,85 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { CalendarClock, CheckCircle2, AlertCircle } from "lucide-react";
+import { motion } from "framer-motion";
+import { Activity, Camera, Crown, ShieldPlus, Smile, Sparkles } from "lucide-react";
 import { useLanguage } from "@/shared/i18n/language-context";
 import { SectionHeading } from "@/shared/ui/SectionHeading";
 import type { SpecialtyId } from "@/shared/i18n/types";
 
-type FilterValue = "all" | SpecialtyId;
+const SPECIALTY_ICONS: Record<SpecialtyId, typeof Sparkles> = {
+  conservative: Sparkles,
+  endodontic: Activity,
+  fixed: Crown,
+  removable: Smile,
+  surgery: ShieldPlus,
+};
 
+/** Real case counts per field, read from the services data (single source of truth). */
 export function CasesSection() {
   const { t } = useLanguage();
-  const [filter, setFilter] = useState<FilterValue>("all");
-
-  const filteredCases =
-    filter === "all"
-      ? t.cases.items
-      : t.cases.items.filter((item) => item.specialtyId === filter);
+  const items = [...t.services.items].sort((a, b) => b.casesDone - a.casesDone);
+  const total = items.reduce((sum, item) => sum + item.casesDone, 0);
+  const maxCount = Math.max(...items.map((item) => item.casesDone), 1);
 
   return (
     <section id="cases" className="relative py-20 lg:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow={t.cases.eyebrow}
-          title={t.cases.title}
-          subtitle={t.cases.subtitle}
-        />
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <SectionHeading eyebrow={t.cases.eyebrow} title={t.cases.title} subtitle={t.cases.subtitle} />
 
-        {/* Filter Pills */}
-        <div className="flex flex-wrap justify-center gap-2 mb-10">
-          <button
-            type="button"
-            onClick={() => setFilter("all")}
-            className={`rounded-full px-4 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer border ${
-              filter === "all"
-                ? "border-accent-teal bg-accent-teal text-bg-primary"
-                : "border-border-subtle bg-bg-secondary text-text-secondary hover:border-border-accent hover:text-text-primary"
-            }`}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.5 }}
+            className="flex flex-col items-center justify-center rounded-3xl border border-border-accent/50 bg-gradient-to-br from-accent-teal/12 to-bg-secondary p-8 text-center lg:col-span-4"
           >
-            {t.cases.allFilter}
-          </button>
-          {t.services.items.map((service) => (
-            <button
-              key={service.id}
-              type="button"
-              onClick={() => setFilter(service.id)}
-              className={`rounded-full px-4 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer border ${
-                filter === service.id
-                  ? "border-accent-teal bg-accent-teal text-bg-primary"
-                  : "border-border-subtle bg-bg-secondary text-text-secondary hover:border-border-accent hover:text-text-primary"
-              }`}
-            >
-              {service.title}
-            </button>
-          ))}
+            <span className="text-7xl font-extrabold leading-none text-accent-teal">{total}</span>
+            <span className="mt-3 text-sm font-semibold text-text-secondary">{t.cases.totalLabel}</span>
+          </motion.div>
+
+          <div className="space-y-3 lg:col-span-8">
+            {items.map((item, index) => {
+              const Icon = SPECIALTY_ICONS[item.id];
+              return (
+                <motion.div
+                  key={item.id}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.4 }}
+                  transition={{ duration: 0.4, delay: index * 0.06 }}
+                  className="flex items-center gap-4 rounded-2xl border border-border-subtle bg-bg-secondary/80 p-4"
+                >
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-teal/12 text-accent-teal">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="mb-2 flex items-baseline justify-between gap-3">
+                      <span className="truncate text-sm sm:text-base font-bold text-text-primary">{item.title}</span>
+                      <span className="shrink-0 text-sm text-text-secondary">
+                        <span className="text-lg font-extrabold text-text-primary">{item.casesDone}</span> {t.cases.casesUnit}
+                      </span>
+                    </div>
+                    <div className="h-1.5 overflow-hidden rounded-full bg-bg-elevated">
+                      <motion.div
+                        initial={{ width: 0 }}
+                        whileInView={{ width: `${(item.casesDone / maxCount) * 100}%` }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.8, delay: 0.2 + index * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                        className="h-full rounded-full bg-gradient-to-r from-accent-teal to-accent-gold rtl:bg-gradient-to-l"
+                      />
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Case Cards */}
-        <motion.div
-          layout
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-        >
-          <AnimatePresence mode="popLayout">
-            {filteredCases.map((item) => (
-              <motion.article
-                key={item.id}
-                layout
-                initial={{ opacity: 0, scale: 0.94 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.94 }}
-                transition={{ duration: 0.3 }}
-                className="flex flex-col justify-between rounded-3xl border border-border-subtle bg-bg-secondary/80 p-6 hover:border-border-accent transition-colors"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className="rounded-full bg-accent-teal/12 border border-border-accent px-3 py-1 text-xs font-semibold text-accent-teal">
-                      {item.categoryLabel}
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-xs text-text-muted">
-                      <CalendarClock className="h-3.5 w-3.5 text-accent-gold" />
-                      {item.visits}
-                    </span>
-                  </div>
-
-                  <h3 className="text-lg font-bold text-text-primary mb-2">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-text-secondary mb-5">
-                    {item.summary}
-                  </p>
-                </div>
-
-                <div className="space-y-2.5 pt-4 border-t border-border-subtle text-xs sm:text-sm">
-                  <div className="flex items-start gap-2 rounded-xl bg-bg-primary/60 p-3">
-                    <AlertCircle className="h-4 w-4 shrink-0 text-amber-400 mt-0.5" />
-                    <div>
-                      <span className="font-semibold text-text-muted block text-[11px]">
-                        {t.cases.beforeLabel}
-                      </span>
-                      <span className="text-text-secondary">
-                        {item.beforeNote}
-                      </span>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-2 rounded-xl bg-accent-teal/8 border border-border-accent/40 p-3">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-accent-teal mt-0.5" />
-                    <div>
-                      <span className="font-semibold text-accent-teal block text-[11px]">
-                        {t.cases.afterLabel}
-                      </span>
-                      <span className="text-text-primary">{item.afterNote}</span>
-                    </div>
-                  </div>
-                </div>
-              </motion.article>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+        <p className="mt-8 flex items-center justify-center gap-2 text-sm text-text-muted">
+          <Camera className="h-4 w-4 text-accent-gold" />
+          {t.cases.photosNote}
+        </p>
       </div>
     </section>
   );

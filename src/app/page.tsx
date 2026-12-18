@@ -10,6 +10,7 @@ import { ServicesSection } from "@/features/services/ServicesSection";
 import { AboutSection } from "@/features/about/AboutSection";
 import { CasesSection } from "@/features/cases/CasesSection";
 import { BookingSection } from "@/features/booking/BookingSection";
+import { WhatsAppFloatingButton } from "@/features/booking/WhatsAppFloatingButton";
 import type { SpecialtyId } from "@/shared/i18n/types";
 
 export default function HomePage() {
@@ -38,6 +39,7 @@ export default function HomePage() {
         />
       </main>
       <Footer />
+      <WhatsAppFloatingButton />
     </div>
   );
 }

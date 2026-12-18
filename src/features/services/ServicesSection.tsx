@@ -7,7 +7,7 @@ import {
   Crown,
   Smile,
   ShieldPlus,
-  Clock,
+  ClipboardCheck,
   ArrowUpRight,
   Check,
 } from "lucide-react";
@@ -87,8 +87,9 @@ export function ServicesSection({ onBookSpecialty }: ServicesSectionProps) {
 
                 <div className="flex items-center justify-between pt-4 border-t border-border-subtle">
                   <span className="inline-flex items-center gap-1.5 text-xs text-text-muted">
-                    <Clock className="h-3.5 w-3.5 text-accent-teal" />
-                    {service.duration}
+                    <ClipboardCheck className="h-3.5 w-3.5 text-accent-teal" />
+                    {t.services.casesLabel}:{" "}
+                    <span className="font-semibold text-text-primary">{service.casesDone}</span>
                   </span>
 
                   <button

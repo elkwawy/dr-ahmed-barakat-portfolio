@@ -14,19 +14,9 @@ export interface SpecialtyItem {
   shortDesc: string;
   fullDesc: string;
   highlights: string[];
-  duration: string;
+  /** Real number of cases treated so far in this specialty. */
+  casesDone: number;
   precisionTag: string;
-}
-
-export interface CaseStudyItem {
-  id: string;
-  specialtyId: SpecialtyId;
-  title: string;
-  categoryLabel: string;
-  summary: string;
-  beforeNote: string;
-  afterNote: string;
-  visits: string;
 }
 
 export interface IntroChapter {
@@ -71,12 +61,10 @@ export interface Dictionary {
     ctaSecondary: string;
     dragHint: string;
     stats: {
-      cases: string;
       casesLabel: string;
-      precision: string;
-      precisionLabel: string;
-      experience: string;
-      experienceLabel: string;
+      fieldsLabel: string;
+      graduation: string;
+      graduationLabel: string;
     };
   };
   studio3d: {
@@ -92,7 +80,7 @@ export interface Dictionary {
     eyebrow: string;
     title: string;
     subtitle: string;
-    durationLabel: string;
+    casesLabel: string;
     bookCta: string;
     items: SpecialtyItem[];
   };
@@ -100,8 +88,11 @@ export interface Dictionary {
     eyebrow: string;
     title: string;
     bio: string;
-    philosophyTitle: string;
-    philosophyText: string;
+    clinicSoon: {
+      badge: string;
+      title: string;
+      text: string;
+    };
     pillars: {
       title: string;
       desc: string;
@@ -111,11 +102,9 @@ export interface Dictionary {
     eyebrow: string;
     title: string;
     subtitle: string;
-    allFilter: string;
-    beforeLabel: string;
-    afterLabel: string;
-    visitsLabel: string;
-    items: CaseStudyItem[];
+    totalLabel: string;
+    casesUnit: string;
+    photosNote: string;
   };
   booking: {
     eyebrow: string;
@@ -135,15 +124,26 @@ export interface Dictionary {
       successTitle: string;
       successDesc: string;
       resetBtn: string;
+      phoneError: string;
+      reopenBtn: string;
+    };
+    whatsapp: {
+      greeting: string;
+      name: string;
+      phone: string;
+      specialty: string;
+      date: string;
+      notes: string;
+      noDate: string;
+      floatingLabel: string;
     };
     info: {
-      clinicTitle: string;
-      addressLabel: string;
-      addressValue: string;
-      hoursLabel: string;
-      hoursValue: string;
+      title: string;
+      studyLabel: string;
+      studyValue: string;
+      clinicLabel: string;
+      clinicValue: string;
       phoneLabel: string;
-      emailLabel: string;
     };
   };
   footer: {

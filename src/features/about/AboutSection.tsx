@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ShieldCheck, Scan, HeartHandshake, Stethoscope } from "lucide-react";
+import { Building2, ShieldCheck, Scan, HeartHandshake, Stethoscope } from "lucide-react";
 import { useLanguage } from "@/shared/i18n/language-context";
 
 const PILLAR_ICONS = [HeartHandshake, Scan, ShieldCheck, Stethoscope];
@@ -98,18 +98,22 @@ export function AboutSection() {
               <div className="sm:col-span-5 relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-border-subtle">
                 <Image
                   src="/images/dr-ahmed-chair.png"
-                  alt={isAr ? "د. أحمد بركات داخل العيادة" : "Dr. Ahmed Barakat in clinic"}
+                  alt={isAr ? "أحمد بركات أثناء العمل" : "Ahmed Barakat at work"}
                   fill
                   sizes="(max-width: 640px) 100vw, 240px"
                   className="object-cover object-top"
                 />
               </div>
               <div className="sm:col-span-7">
-                <h3 className="text-sm font-bold text-accent-gold mb-2">
-                  {t.about.philosophyTitle}
+                <span className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-accent-gold/40 bg-accent-gold/10 px-3 py-1 text-xs font-bold text-accent-gold">
+                  <Building2 className="h-3.5 w-3.5" />
+                  {t.about.clinicSoon.badge}
+                </span>
+                <h3 className="text-lg font-bold text-text-primary mb-2">
+                  {t.about.clinicSoon.title}
                 </h3>
                 <p className="text-sm text-text-secondary leading-relaxed">
-                  {t.about.philosophyText}
+                  {t.about.clinicSoon.text}
                 </p>
               </div>
             </motion.div>
