@@ -245,7 +245,7 @@ export function BookingSection({
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-border-accent/40">
               <Image
                 src="/images/dr-ahmed-mirror.png"
-                alt={isAr ? "أحمد بركات بابتسامة ترحيب" : "Ahmed Barakat with a welcoming smile"}
+                alt={isAr ? "د. أحمد بركات بابتسامة ترحيب" : "Dr. Ahmed Barakat with a welcoming smile"}
                 fill
                 sizes="(max-width: 1024px) 100vw, 38vw"
                 className="object-cover object-top"

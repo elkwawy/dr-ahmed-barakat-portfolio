@@ -98,7 +98,7 @@ export function AboutSection() {
               <div className="sm:col-span-5 relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-border-subtle">
                 <Image
                   src="/images/dr-ahmed-chair.png"
-                  alt={isAr ? "أحمد بركات أثناء العمل" : "Ahmed Barakat at work"}
+                  alt={isAr ? "د. أحمد بركات أثناء العمل" : "Dr. Ahmed Barakat at work"}
                   fill
                   sizes="(max-width: 640px) 100vw, 240px"
                   className="object-cover object-top"

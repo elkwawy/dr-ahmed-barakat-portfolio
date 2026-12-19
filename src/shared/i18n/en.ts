@@ -2,7 +2,7 @@ import type { Dictionary } from "./types";
 
 export const enDictionary: Dictionary = {
   nav: {
-    brand: "Ahmed Barakat",
+    brand: "Dr. Ahmed Barakat",
     brandSub: "Dental Student • 5th Year",
     home: "Home",
     studio3d: "Treatments",
@@ -13,7 +13,7 @@ export const enDictionary: Dictionary = {
     langToggle: "عربي",
   },
   intro: {
-    badge: "Ahmed Barakat • Dentistry – October 6 University",
+    badge: "Dr. Ahmed Barakat • Dentistry – October 6 University",
     headline: "Your smile deserves",
     headlineAccent: "the care it's worth",
     subtitle: "Scroll down and explore the treatment journey step by step.",
@@ -40,20 +40,20 @@ export const enDictionary: Dictionary = {
     ],
     finale: {
       title: "Ready for your new smile?",
-      subtitle: "Meet Ahmed Barakat and book your visit.",
+      subtitle: "Meet Dr. Ahmed Barakat and book your visit.",
       cta: "Book a visit",
     },
   },
   hero: {
     badge: "Dental Student • 5th Year • October 6 University",
     titlePrefix: "Passion for detail",
-    doctorName: "Ahmed Barakat",
+    doctorName: "Dr. Ahmed Barakat",
     titleSuffix: "Dental & Oral Surgery Student",
     subtitle:
       "A fifth-year student at the Faculty of Dentistry, October 6 University, treating real cases in cosmetic fillings, root canals, prosthetics and extractions with care for every detail.",
     ctaPrimary: "Book Your Visit",
     ctaSecondary: "Watch the treatments",
-    dragHint: "Ahmed Barakat • Dental Student",
+    dragHint: "Dr. Ahmed Barakat • Dental Student",
     stats: {
       casesLabel: "Cases treated so far",
       fieldsLabel: "Treatment fields",
@@ -75,7 +75,7 @@ export const enDictionary: Dictionary = {
     eyebrow: "Treatment Fields",
     title: "Fields He Works In",
     subtitle:
-      "Five fields where Ahmed treats real cases during his fifth year, following evidence-based steps and infection-control standards.",
+      "Five fields where Dr. Ahmed treats real cases during his fifth year, following evidence-based steps and infection-control standards.",
     casesLabel: "Cases done",
     bookCta: "Book a visit",
     items: [
@@ -162,13 +162,13 @@ export const enDictionary: Dictionary = {
     ],
   },
   about: {
-    eyebrow: "About Ahmed Barakat",
+    eyebrow: "About Dr. Ahmed Barakat",
     title: "A Dental Student with a Doctor's Passion",
-    bio: "Ahmed Barakat is a fifth-year student at the Faculty of Dentistry, October 6 University, expected to graduate in 2028. He treats real cases in cosmetic fillings, root canals, prosthetics and extractions, and believes good treatment starts with a clear explanation and attention to every detail.",
+    bio: "Dr. Ahmed Barakat is a fifth-year student at the Faculty of Dentistry, October 6 University, expected to graduate in 2028. He treats real cases in cosmetic fillings, root canals, prosthetics and extractions, and believes good treatment starts with a clear explanation and attention to every detail.",
     clinicSoon: {
       badge: "Coming 2028",
       title: "Private Clinic",
-      text: "After graduating, Ahmed is preparing to open his own clinic in 2028, bringing the same care to every patient.",
+      text: "After graduating, Dr. Ahmed is preparing to open his own clinic in 2028, bringing the same care to every patient.",
     },
     pillars: [
       {
@@ -192,16 +192,16 @@ export const enDictionary: Dictionary = {
   cases: {
     eyebrow: "Real Cases",
     title: "Case Log",
-    subtitle: "How many cases Ahmed has treated in each field so far.",
+    subtitle: "How many cases Dr. Ahmed has treated in each field so far.",
     totalLabel: "Total cases",
     casesUnit: "cases",
     photosNote: "Before-and-after photos coming soon.",
   },
   booking: {
     eyebrow: "Book a Visit",
-    title: "Book a Visit with Ahmed Barakat",
+    title: "Book a Visit with Dr. Ahmed Barakat",
     subtitle:
-      "Send your request on WhatsApp and Ahmed will contact you to arrange the time and place.",
+      "Send your request on WhatsApp and Dr. Ahmed will contact you to arrange the time and place.",
     form: {
       nameLabel: "Full Name",
       namePlaceholder: "e.g. Mohamed Ali",
@@ -215,7 +215,7 @@ export const enDictionary: Dictionary = {
       submitBtn: "Send Request on WhatsApp",
       successTitle: "Your message is ready on WhatsApp",
       successDesc:
-        "Tap “Send” in WhatsApp so your request reaches Ahmed, who will contact you to confirm the appointment.",
+        "Tap “Send” in WhatsApp so your request reaches Dr. Ahmed, who will contact you to confirm the appointment.",
       resetBtn: "Submit Another Request",
       phoneError: "Enter a valid phone number, e.g. 01012345678",
       reopenBtn: "Open WhatsApp again",
@@ -228,7 +228,7 @@ export const enDictionary: Dictionary = {
       date: "Preferred date",
       notes: "Notes",
       noDate: "Not specified",
-      floatingLabel: "Chat with Ahmed on WhatsApp",
+      floatingLabel: "Chat with Dr. Ahmed on WhatsApp",
     },
     info: {
       title: "Contact Details",
@@ -240,8 +240,8 @@ export const enDictionary: Dictionary = {
     },
   },
   footer: {
-    tagline: "Portfolio of Ahmed Barakat — Dental student at October 6 University.",
-    rights: "All rights reserved © Ahmed Barakat",
+    tagline: "Portfolio of Dr. Ahmed Barakat — Dental student at October 6 University.",
+    rights: "All rights reserved © Dr. Ahmed Barakat",
     quickLinks: "Quick Links",
     specialtiesTitle: "Fields",
   },
