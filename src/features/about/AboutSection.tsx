@@ -28,7 +28,7 @@ export function AboutSection() {
           >
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-3xl border border-border-accent/40 bg-bg-elevated shadow-2xl">
               <Image
-                src="/images/dr-ahmed-smile.png"
+                src="/images/dr-ahmed-arms-crossed.png"
                 alt={t.nav.brand}
                 fill
                 sizes="(max-width: 1024px) 100vw, 42vw"

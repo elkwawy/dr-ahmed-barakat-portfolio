@@ -115,7 +115,7 @@ export function HeroSection() {
             <video
               ref={videoRef}
               src="/media/hero-doctor-gloves.mp4"
-              poster="/images/dr-ahmed-chair.png"
+              poster="/images/dr-ahmed-coat.png"
               autoPlay
               muted
               loop

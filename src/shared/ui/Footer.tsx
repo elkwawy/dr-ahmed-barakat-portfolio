@@ -1,6 +1,7 @@
 "use client";
 
 import { useLanguage } from "@/shared/i18n/language-context";
+import { SocialLinks } from "@/shared/ui/SocialLinks";
 
 export function Footer() {
   const { t } = useLanguage();
@@ -21,6 +22,7 @@ export function Footer() {
             <p className="text-sm text-text-secondary leading-relaxed max-w-xs">
               {t.footer.tagline}
             </p>
+            <SocialLinks className="mt-4" />
           </div>
 
           <div>

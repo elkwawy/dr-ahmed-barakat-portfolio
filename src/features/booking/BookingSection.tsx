@@ -9,6 +9,7 @@ import { SectionHeading } from "@/shared/ui/SectionHeading";
 import { ThemedSelect } from "@/shared/ui/ThemedSelect";
 import { DatePicker } from "@/shared/ui/DatePicker";
 import { CLINIC_CONFIG } from "@/shared/config/clinic";
+import { SocialLinks } from "@/shared/ui/SocialLinks";
 import { fromIsoDate } from "@/shared/lib/calendar";
 import type { SpecialtyId } from "@/shared/i18n/types";
 import { buildBookingMessage, buildWhatsAppUrl, isValidPhone } from "./whatsappBooking";
@@ -294,6 +295,8 @@ export function BookingSection({
                 </div>
               </div>
             </div>
+
+            <SocialLinks className="pt-2" />
           </motion.div>
         </div>
       </div>
